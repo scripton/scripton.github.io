@@ -111,7 +111,7 @@
 
   /* ---------- Typed role ---------- */
   var typed = document.getElementById('typed');
-  var words = ['AI into everything we do.', 'MCP servers for real product knowledge.', 'teams that solve hard problems.', 'automation into repetitive work.'];
+  var words = ['software that removes repetitive work.', 'AI tools people can rely on.', 'automation for everyday processes.', 'teams that solve hard problems on their own.'];
   if (typed && !reduce) {
     var wi = 0, ci = words[0].length, del = false;
     var type = function () {

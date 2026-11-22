@@ -131,6 +131,7 @@ h2 em { font-style: normal; color: var(--a); }
 /* Experience */
 .xp { width: 100%; }
 .xp h2 { margin-bottom: 64px; }
+.certs-label { margin: 72px 0 8px; }
 .node { display: grid; grid-template-columns: 180px 1fr; gap: 32px; padding: 40px 0; border-top: 1px solid var(--line); position: relative; }
 .node::before {
   content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 0;
