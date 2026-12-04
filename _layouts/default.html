@@ -17,7 +17,7 @@
         </ul>
     </nav>
 
-    <div class="hud" aria-hidden="true">FIELD <b id="hudShape">SPHERE</b><br>NODES <b id="hudNodes">9,000</b><br>SIGNAL <b id="hudSig">0.00</b></div>
+    <div class="hud" aria-hidden="true">FIELD <b id="hudShape">GLOBE</b><br>NODES <b id="hudNodes">9,000</b><br>SIGNAL <b id="hudSig">0.00</b></div>
 
     <main id="top">
         {{ content }}
@@ -28,6 +28,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="{{ '/js/globe-data.js' | relative_url }}"></script>
     <script src="{{ '/js/neural.js' | relative_url }}"></script>
 </body>
 
