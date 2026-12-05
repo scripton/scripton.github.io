@@ -74,7 +74,7 @@
     var geo = new THREE.BufferGeometry();
     var pos = new Float32Array(N * 3); pos.set(shapes[0]);
     var col = new Float32Array(N * 3);
-    var cA = new THREE.Color('#4da3ff'), cB = new THREE.Color('#2f6fd0'), cGold = new THREE.Color('#ecc471');
+    var cA = new THREE.Color('#4da3ff'), cB = new THREE.Color('#2f6fd0'), cGold = new THREE.Color('#ffd54a'); // --gold-anim: the resting gold looks brown when faded
     for (var i = 0; i < N; i++) {
       var t = Math.random();
       var c = t < 0.12 ? cGold : cA.clone().lerp(cB, Math.random()); // mostly blue, a few gold nodes
@@ -126,13 +126,15 @@
     };
     var vert = 'varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main() { vUv = uv; vN = normalize(normalMatrix * normal);' +
       ' vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }';
-    var fade = { value: 1 };
+    var fade = { value: 1 }, shift = { value: 0 }; // shift: 0 = resting globe, 1 = fully faded
     var earth = new THREE.Mesh(new THREE.SphereGeometry(R * 0.995, 96, 64), new THREE.ShaderMaterial({
-      uniforms: { map: { value: paintMap() }, fade: fade }, vertexShader: vert, transparent: true,
-      fragmentShader: 'uniform sampler2D map; uniform float fade; varying vec2 vUv; varying vec3 vN; varying vec3 vV;' +
+      uniforms: { map: { value: paintMap() }, fade: fade, shift: shift }, vertexShader: vert, transparent: true,
+      fragmentShader: 'uniform sampler2D map; uniform float fade; uniform float shift; varying vec2 vUv; varying vec3 vN; varying vec3 vV;' +
         ' void main() { vec3 n = normalize(vN); float facing = max(dot(n, normalize(vV)), 0.0);' +
         ' float light = 0.55 + 0.45 * max(dot(n, normalize(vec3(-0.4, 0.5, 0.75))), 0.0);' +
         ' vec3 c = texture2D(map, vUv).rgb * light + vec3(0.30, 0.64, 1.0) * pow(1.0 - facing, 3.0) * 0.65;' +
+        ' float gold = smoothstep(0.1, 0.35, texture2D(map, vUv).r - texture2D(map, vUv).b);' +
+        ' c = mix(c, vec3(1.0, 0.835, 0.29), gold * shift);' + // --gold-anim, unshaded while fading
         ' gl_FragColor = vec4(c, fade); }'
     }));
     earth.rotation.y = -Math.PI / 2; // texture longitude 0 faces +z, like the particles
@@ -196,12 +198,17 @@
         var front = (pos[j] * view.x + pos[j + 1] * view.y + pos[j + 2] * view.z) / R;
         var lit = (globePoints[m].land ? 1 : 0.28) * (front > 0 ? 1 : 0.12);
         var shade = 1 + (lit - 1) * globe;
-        col[j] = baseCol[j] * shade; col[j + 1] = baseCol[j + 1] * shade; col[j + 2] = baseCol[j + 2] * shade;
+        // dimmed gold turns brown, so gold nodes shift to blue as they dim
+        var cool = baseCol[j] > baseCol[j + 2] ? Math.min(1, (1 - shade) * 1.5) : 0;
+        col[j] = (baseCol[j] + (cB.r - baseCol[j]) * cool) * shade;
+        col[j + 1] = (baseCol[j + 1] + (cB.g - baseCol[j + 1]) * cool) * shade;
+        col[j + 2] = (baseCol[j + 2] + (cB.b - baseCol[j + 2]) * cool) * shade;
       }
       geo.attributes.color.needsUpdate = true;
       // crossfade: solid globe at the top, particles once it starts to morph
       var solid = globe * globe;
       fade.value = solid * (small ? 0.6 : 0.8);
+      shift.value = 1 - solid;
       earth.visible = air.visible = halo.visible = solid > 0.001;
       mat.opacity = (small ? 0.5 : 0.85) * (1 - solid * globe);
       haloMat.opacity = (reduce ? 0.22 : 0.2 + 0.08 * Math.sin(t * 1.8)) * solid;

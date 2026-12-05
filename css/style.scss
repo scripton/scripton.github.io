@@ -9,6 +9,7 @@
   --dim: #7d8aa3;
   --a: #4da3ff;
   --gold: #ecc471; /* same gold as Belgium on the globe (js/neural.js) */
+  --gold-anim: #ffd54a; /* brighter gold for fading animations, which turn --gold brown */
   --line: rgba(120, 160, 220, .12);
   --grid: rgba(77, 163, 255, .05);
   --mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -61,8 +62,8 @@ body::before {
 .site-nav .logo { color: var(--fg); text-decoration: none; font-weight: 500; }
 .site-nav .logo b { color: var(--gold); }
 .site-nav .status { display: inline-flex; align-items: center; gap: 8px; margin-left: 20px; color: var(--dim); font-size: 10px; }
-.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 rgba(236, 196, 113, .6); animation: ping 2s infinite; display: inline-block; }
-@keyframes ping { 70% { box-shadow: 0 0 0 8px rgba(236, 196, 113, 0); } 100% { box-shadow: 0 0 0 0 rgba(236, 196, 113, 0); } }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 rgba(255, 213, 74, .6); animation: ping 2s infinite; display: inline-block; }
+@keyframes ping { 70% { box-shadow: 0 0 0 8px rgba(255, 213, 74, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 213, 74, 0); } }
 .site-nav ul { display: flex; gap: 28px; list-style: none; }
 .site-nav ul a { color: var(--dim); text-decoration: none; transition: color .3s; }
 .site-nav ul a:hover { color: var(--gold); }
@@ -111,7 +112,7 @@ h1 .ch { display: inline-block; }
   font-family: var(--mono); font-size: 11px; letter-spacing: .3em; color: var(--dim);
   display: flex; flex-direction: column; align-items: center; gap: 12px;
 }
-.scroll-cue i { width: 1px; height: 60px; background: linear-gradient(var(--gold), transparent); animation: drip 2s ease-in-out infinite; transform-origin: top; }
+.scroll-cue i { width: 1px; height: 60px; background: linear-gradient(var(--gold-anim), transparent); animation: drip 2s ease-in-out infinite; transform-origin: top; }
 @keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 
 /* Shared headings */
