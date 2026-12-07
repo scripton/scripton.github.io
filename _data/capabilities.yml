@@ -1,0 +1,13 @@
+# Capability tiles, rendered in the "Capabilities" section (best in multiples of three).
+- title: Applied AI
+  text: Retrieval and agent-based AI solutions, engineered for reliability.
+- title: Software development
+  text: Full-stack engineering, from first release to long-term maintenance.
+- title: Automation
+  text: Identifying opportunities for automation to drive up efficiency.
+- title: Leadership &amp; coaching
+  text: Coaching engineers to own complex problems independently.
+- title: Training &amp; enablement
+  text: Translating complex technical subjects into clear, actionable guidance.
+- title: Problem solver
+  text: Diagnosing complex issues through logs, metrics and code to deliver lasting fixes.

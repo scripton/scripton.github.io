@@ -1,4 +1,91 @@
 ---
-title: 
-layout: home
+layout: default
 ---
+{% assign start_year = 2012 %}
+{% assign now_year = 'now' | date: '%Y' | plus: 0 %}
+{% assign years = now_year | minus: start_year %}
+
+<section class="hero">
+    <div class="eyebrow">Portfolio · {{ now_year }}</div>
+    <h1><span class="row">Daniel</span><span class="row">De Schrijver</span></h1>
+    <p class="role">I deliver solutions that drive efficiency: <span class="typed" id="typed">software that removes repetitive work.</span></p>
+    <div class="meta"><span><i class="dot"></i><b>Belgium</b></span><span>Development · AI · Leadership</span><span><b>{{ years }}+</b> yrs in tech</span></div>
+    <div class="scroll-cue" aria-hidden="true">SCROLL<i></i></div>
+</section>
+
+<section id="about">
+    <div class="grid2">
+        <div><div class="eyebrow reveal">01 / About</div>
+        <h2 class="reveal">{{ years }} years<br>of engineering<br>reliable<br><em>solutions</em>.</h2></div>
+        <div class="lead reveal">
+            <p>I started programming early on, and that curiosity has shaped my career since. I spent eight years as a full-stack developer before moving into technical leadership, and I kept the developer's habit of automating task to drive efficiency.</p>
+            <p>Today I work across a broad range of IT: software development, automation, applied AI and leading technical teams. Acquired IBM's Professional AI Certificates, adding formal training in AI development, workflows and architecture to my experience.</p>
+            <p>Outside of IT, I'm a certified personal coach with a passion for health, fitness and technology. I'm based in Belgium, professionally fluent in Dutch and English.</p>
+            <div class="stats">
+                <div class="stat"><b data-count="{{ years }}" data-suffix="+">{{ years }}+</b><span>Years in tech</span></div>
+                <div class="stat"><b data-count="{{ site.data.experience | size }}">{{ site.data.experience | size }}</b><span>Roles</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="work">
+    <div class="xp">
+        <div class="eyebrow reveal">02 / Experience</div>
+        <h2 class="reveal">The path so far.</h2>
+        {% for job in site.data.experience %}
+        <article class="node reveal">
+            <div class="when">{{ job.when }}<span class="co">{{ job.company }}</span></div>
+            <div>
+                <h3>{{ job.role }}</h3>
+                <p>{{ job.summary }}</p>
+                {% if job.highlights %}
+                <ul class="highlights">
+                    {% for item in job.highlights %}<li>{{ item }}</li>{% endfor %}
+                </ul>
+                {% endif %}
+                <div class="tags">{% for tag in job.tags %}<span>{{ tag }}</span>{% endfor %}</div>
+            </div>
+        </article>
+        {% endfor %}
+        <div class="eyebrow reveal certs-label">Certifications</div>
+        {% for cert in site.data.certifications %}
+        <article class="node reveal">
+            <div class="when">{{ cert.when }}<span class="co">{{ cert.issuer }}</span></div>
+            <div>
+                <h3>{{ cert.name }}</h3>
+                <p>Credential ID {{ cert.id }}</p>
+                <div class="tags">{% for tag in cert.tags %}<span>{{ tag }}</span>{% endfor %}</div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="skills">
+    <div class="full">
+        <div class="eyebrow reveal">03 / Capabilities</div>
+        <h2 class="reveal">What I bring<br>to the <em>network</em>.</h2>
+        <div class="caps">
+            {% for cap in site.data.capabilities %}
+            <div class="cap reveal"><span class="n">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><h4>{{ cap.title }}</h4><p>{{ cap.text }}</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="quote">
+    <blockquote class="reveal">“You do not rise to the level of your goals. You fall to the level of your systems.”</blockquote>
+    <cite class="reveal">James Clear</cite>
+</section>
+
+<section class="contact" id="contact">
+    <div class="eyebrow reveal">04 / Open channel</div>
+    <h2 class="reveal">Let's connect<br>the dots.</h2>
+    <a class="mail reveal" href="mailto:{{ site.email }}">{{ site.email }}</a>
+    <div class="socials reveal">
+        <a href="{{ site.social.linkedin }}" rel="me noopener" target="_blank">LinkedIn</a>
+        <a href="{{ site.social.instagram }}" rel="me noopener" target="_blank">Instagram</a>
+        <a href="{{ site.social.facebook }}" rel="me noopener" target="_blank">Facebook</a>
+    </div>
+</section>
