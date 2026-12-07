@@ -1,14 +1,14 @@
 ---
 layout: default
 ---
-{% assign start_year = 2010 %}
+{% assign start_year = 2012 %}
 {% assign now_year = 'now' | date: '%Y' | plus: 0 %}
 {% assign years = now_year | minus: start_year %}
 
 <section class="hero">
     <div class="eyebrow">Portfolio · {{ now_year }}</div>
     <h1><span class="row">Daniel</span><span class="row">De Schrijver</span></h1>
-    <p class="role">I build things that save people time: <span class="typed" id="typed">software that removes repetitive work.</span></p>
+    <p class="role">I deliver solutions that drive efficiency: <span class="typed" id="typed">software that removes repetitive work.</span></p>
     <div class="meta"><span><i class="dot"></i><b>Belgium</b></span><span>Development · AI · Leadership</span><span><b>{{ years }}+</b> yrs in tech</span></div>
     <div class="scroll-cue" aria-hidden="true">SCROLL<i></i></div>
 </section>
@@ -16,15 +16,14 @@ layout: default
 <section id="about">
     <div class="grid2">
         <div><div class="eyebrow reveal">01 / About</div>
-        <h2 class="reveal">{{ years }} years<br>of asking<br>how things<br><em>work</em>.</h2></div>
+        <h2 class="reveal">{{ years }} years<br>of engineering<br>reliable<br><em>solutions</em>.</h2></div>
         <div class="lead reveal">
-            <p>I started programming as a teenager, and that curiosity has shaped my career since. I spent eight years as a full-stack developer before moving into technical leadership, and I kept the developer's habit of automating any task I see someone repeat.</p>
-            <p>Today I work across a broad range of IT: software development, automation, applied AI and leading technical teams. Over the past year I completed IBM's AI Developer Specialization and its RAG and Agentic AI Professional Certificate, adding formal training in AI development to my experience as a developer.</p>
-            <p>Outside IT, I'm a certified personal coach and train at the gym most days. I'm based in Belgium and work in Dutch and English, with working French and German.</p>
+            <p>I started programming early on, and that curiosity has shaped my career since. I spent eight years as a full-stack developer before moving into technical leadership, and I kept the developer's habit of automating task to drive efficiency.</p>
+            <p>Today I work across a broad range of IT: software development, automation, applied AI and leading technical teams. Acquired IBM's Professional AI Certificates, adding formal training in AI development, workflows and architecture to my experience.</p>
+            <p>Outside of IT, I'm a certified personal coach with a passion for health, fitness and technology. I'm based in Belgium, professionally fluent in Dutch and English.</p>
             <div class="stats">
                 <div class="stat"><b data-count="{{ years }}" data-suffix="+">{{ years }}+</b><span>Years in tech</span></div>
                 <div class="stat"><b data-count="{{ site.data.experience | size }}">{{ site.data.experience | size }}</b><span>Roles</span></div>
-                <div class="stat"><b data-count="48">48</b><span>Hour reply time</span></div>
             </div>
         </div>
     </div>
@@ -76,15 +75,14 @@ layout: default
 </section>
 
 <section class="quote">
-    <blockquote class="reveal">“The only place where success comes before work is in the dictionary.”</blockquote>
-    <cite class="reveal">Vince Lombardi</cite>
+    <blockquote class="reveal">“You do not rise to the level of your goals. You fall to the level of your systems.”</blockquote>
+    <cite class="reveal">James Clear</cite>
 </section>
 
 <section class="contact" id="contact">
     <div class="eyebrow reveal">04 / Open channel</div>
     <h2 class="reveal">Let's connect<br>the dots.</h2>
     <a class="mail reveal" href="mailto:{{ site.email }}">{{ site.email }}</a>
-    <p class="note reveal">Email is the best way to reach me, particularly if you are working on something similar. I reply within 48 hours.</p>
     <div class="socials reveal">
         <a href="{{ site.social.linkedin }}" rel="me noopener" target="_blank">LinkedIn</a>
         <a href="{{ site.social.instagram }}" rel="me noopener" target="_blank">Instagram</a>
